@@ -2,9 +2,12 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import posts from "../../assets/data/posts.json";
 import { formatDistanceToNowStrict } from "date-fns";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { Post } from "../types";
 
-export default function PostListItem() {
-  const post = posts[0];
+type PostListItemProps = {
+  post: Post;
+};
+export default function PostListItem({ post }: PostListItemProps) {
   return (
     <View style={{ paddingHorizontal: 15, paddingVertical: 10 }}>
       {/* POST HEADER */}
